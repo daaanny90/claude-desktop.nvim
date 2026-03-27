@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Desktop — Color Palette</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #2f2f2d;
+    color: #f5f4ef;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    padding: 60px 48px;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .header h1 {
+    font-size: 32px;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    color: #f5f4ef;
+    margin-bottom: 8px;
+  }
+
+  .header h1 span {
+    color: #d97757;
+    font-weight: 500;
+  }
+
+  .header p {
+    font-size: 14px;
+    color: #8a8780;
+    letter-spacing: 0.04em;
+  }
+
+  .section {
+    margin-bottom: 48px;
+  }
+
+  .section-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #6c6a60;
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #3a3a35;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 16px;
+  }
+
+  .swatch {
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #252523;
+    transition: transform 0.2s ease;
+  }
+
+  .swatch:hover {
+    transform: translateY(-2px);
+  }
+
+  .swatch-color {
+    height: 72px;
+    position: relative;
+  }
+
+  .swatch-info {
+    padding: 10px 12px;
+  }
+
+  .swatch-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: #c1bfb5;
+    margin-bottom: 2px;
+  }
+
+  .swatch-hex {
+    font-size: 11px;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    color: #6c6a60;
+  }
+
+  /* Hero accent strip */
+  .accent-strip {
+    display: flex;
+    height: 6px;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 48px;
+  }
+
+  .accent-strip div {
+    flex: 1;
+  }
+
+  /* Large feature swatches for primary colors */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .feature-swatch {
+    border-radius: 14px;
+    overflow: hidden;
+    background: #252523;
+  }
+
+  .feature-swatch .swatch-color {
+    height: 120px;
+  }
+
+  .feature-swatch .swatch-info {
+    padding: 14px 16px;
+  }
+
+  .feature-swatch .swatch-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: #f5f4ef;
+    margin-bottom: 4px;
+  }
+
+  .feature-swatch .swatch-hex {
+    font-size: 12px;
+  }
+
+  .footer {
+    text-align: center;
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid #3a3a35;
+    font-size: 12px;
+    color: #6c6a60;
+  }
+
+  .footer a {
+    color: #d97757;
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1><span>Claude Desktop</span> — Color Palette</h1>
+  <p>A warm, earthy palette for Neovim inspired by Claude</p>
+</div>
+
+<div class="accent-strip">
+  <div style="background: #d97757"></div>
+  <div style="background: #d4a27f"></div>
+  <div style="background: #c1a855"></div>
+  <div style="background: #65bb30"></div>
+  <div style="background: #7ab89a"></div>
+  <div style="background: #74abe2"></div>
+  <div style="background: #5b8ac4"></div>
+  <div style="background: #9b86f4"></div>
+  <div style="background: #cb775b"></div>
+  <div style="background: #8a8ab8"></div>
+  <div style="background: #eadbbb"></div>
+</div>
+
+<div class="feature-grid">
+  <div class="feature-swatch">
+    <div class="swatch-color" style="background: #d97757"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Clay</div>
+      <div class="swatch-hex">#d97757</div>
+    </div>
+  </div>
+  <div class="feature-swatch">
+    <div class="swatch-color" style="background: #9b86f4"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Purple</div>
+      <div class="swatch-hex">#9b86f4</div>
+    </div>
+  </div>
+  <div class="feature-swatch">
+    <div class="swatch-color" style="background: #74abe2"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Cyan</div>
+      <div class="swatch-hex">#74abe2</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Backgrounds</div>
+  <div class="grid">
+    <div class="swatch">
+      <div class="swatch-color" style="background: #1f1e1d"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">bg dark</div>
+        <div class="swatch-hex">#1f1e1d</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #252523"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">bg float</div>
+        <div class="swatch-hex">#252523</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #2f2f2d"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">bg</div>
+        <div class="swatch-hex">#2f2f2d</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #363633"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">bg highlight</div>
+        <div class="swatch-hex">#363633</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #3a3a35"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">bg visual</div>
+        <div class="swatch-hex">#3a3a35</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #3d3826"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">bg search</div>
+        <div class="swatch-hex">#3d3826</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Foregrounds</div>
+  <div class="grid">
+    <div class="swatch">
+      <div class="swatch-color" style="background: #f5f4ef"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">fg</div>
+        <div class="swatch-hex">#f5f4ef</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #c1bfb5"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">fg dark</div>
+        <div class="swatch-hex">#c1bfb5</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #a6a39a"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">fg sidebar</div>
+        <div class="swatch-hex">#a6a39a</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #8a8780"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">comment</div>
+        <div class="swatch-hex">#8a8780</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #6c6a60"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">fg gutter</div>
+        <div class="swatch-hex">#6c6a60</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #4a4940"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">border</div>
+        <div class="swatch-hex">#4a4940</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Syntax Colors</div>
+  <div class="grid">
+    <div class="swatch">
+      <div class="swatch-color" style="background: #d97757"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">red / clay</div>
+        <div class="swatch-hex">#d97757</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #d4a27f"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">orange / kraft</div>
+        <div class="swatch-hex">#d4a27f</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #c1a855"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">yellow</div>
+        <div class="swatch-hex">#c1a855</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #65bb30"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">green</div>
+        <div class="swatch-hex">#65bb30</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #7ab89a"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">mint</div>
+        <div class="swatch-hex">#7ab89a</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #74abe2"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">cyan</div>
+        <div class="swatch-hex">#74abe2</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #5b8ac4"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">blue</div>
+        <div class="swatch-hex">#5b8ac4</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #9b86f4"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">purple</div>
+        <div class="swatch-hex">#9b86f4</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #cb775b"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">pink</div>
+        <div class="swatch-hex">#cb775b</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #8a8ab8"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">lavender</div>
+        <div class="swatch-hex">#8a8ab8</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #eadbbb"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">manilla</div>
+        <div class="swatch-hex">#eadbbb</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Status &amp; Git</div>
+  <div class="grid">
+    <div class="swatch">
+      <div class="swatch-color" style="background: #dd5252"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">error</div>
+        <div class="swatch-hex">#dd5252</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #c1a855"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">warning</div>
+        <div class="swatch-hex">#c1a855</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #74abe2"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">info</div>
+        <div class="swatch-hex">#74abe2</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #7ab89a"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">hint</div>
+        <div class="swatch-hex">#7ab89a</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #65bb30"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">git add</div>
+        <div class="swatch-hex">#65bb30</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #dd5252"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">git delete</div>
+        <div class="swatch-hex">#dd5252</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <p>claude-desktop.nvim — A Neovim colorscheme inspired by <a href="#">Claude</a></p>
+</div>
+
+</body>
+</html>

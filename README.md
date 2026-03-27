@@ -6,6 +6,20 @@ Colors were extracted directly from the Claude Desktop app's CSS — the same wa
 
 Includes matching **tmux** and **iTerm2** color presets for a fully consistent terminal experience.
 
+## Screenshots
+
+**Neovim with claude-desktop theme:**
+
+![claude-desktop theme in Neovim](assets/claude_theme.png)
+
+**Side by side with Claude Desktop app:**
+
+![Split view with Claude Desktop](assets/claude_desktop_split.png)
+
+**iTerm2 color preset:**
+
+![iTerm2 theme](assets/iterm_theme.png)
+
 ## Palette
 
 | Role | Color | Hex |
