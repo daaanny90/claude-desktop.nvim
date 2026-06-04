@@ -19,7 +19,9 @@ function M.setup(opts)
   M.config = vim.tbl_deep_extend("force", M.config, opts or {})
 end
 
-function M.load()
+function M.load(variant)
+  variant = variant or M.config.style
+
   if vim.g.colors_name then
     vim.cmd("hi clear")
   end
@@ -30,10 +32,11 @@ function M.load()
 
   vim.o.termguicolors = true
   vim.o.background = "dark"
-  vim.g.colors_name = "claude-desktop"
+  vim.g.colors_name = variant == "claude-code" and "claude-code" or "claude-desktop"
 
   local palette = require("claudetheme.palette").get_palette("dark", {
     vivid = M.config.vivid,
+    variant = variant,
   })
 
   require("claudetheme.groups").setup(palette, M.config)
@@ -76,15 +79,17 @@ function M.set_terminal_colors(p)
   vim.g.terminal_color_15 = "#FFFFFF"
 end
 
-function M.lualine_theme()
+function M.lualine_theme(variant)
   local p = require("claudetheme.palette").get_palette("dark", {
     vivid = M.config.vivid,
+    variant = variant or M.config.style,
   })
   local bold = M.config.lualine_bold
+  local accent = p.accent or p.clay
 
   return {
     normal = {
-      a = { fg = p.bg, bg = p.clay, bold = bold },
+      a = { fg = p.bg, bg = accent, bold = bold },
       b = { fg = p.fg, bg = p.bg_highlight },
       c = { fg = p.fg_dark, bg = p.bg_statusline },
     },
@@ -121,9 +126,10 @@ function M.lualine_theme()
   }
 end
 
-function M.palette()
+function M.palette(variant)
   return require("claudetheme.palette").get_palette("dark", {
     vivid = M.config.vivid,
+    variant = variant or M.config.style,
   })
 end
 

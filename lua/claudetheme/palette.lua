@@ -92,10 +92,66 @@ local vivid = {
   git_delete = "#e84545",
 }
 
--- Get palette (dark only, matching Claude Desktop)
--- opts.vivid = true for slightly more saturated syntax colors
+-- "Claude Code" variant — matches the newer Claude Code macOS app.
+-- Neutral-dark chrome (cooler, less warm-brown than claude-desktop) with a
+-- blue interactive accent, sampled directly from the app. Built as a merge
+-- over base+muted so any key left unspecified falls back to a valid value
+-- (never nil) — keeps groups.lua/plugins.lua working unchanged.
+local claude_code = vim.tbl_extend("force", base, muted, {
+  -- Neutral-dark surfaces (sampled from the app)
+  bg = "#20201e",            -- main canvas
+  bg_dark = "#191917",       -- deeper: terminal black, fills
+  bg_float = "#262624",      -- floats/popups (lighter than canvas, like the app)
+  bg_highlight = "#2a2a27",  -- cursorline
+  bg_popup = "#262624",
+  bg_search = "#29333f",     -- cool blue-tinted search highlight
+  bg_sidebar = "#262624",    -- panels (app sidebar is lighter than canvas)
+  bg_statusline = "#1c1c1a",
+  bg_visual = "#313740",     -- cool selection
+  bg_code = "#262624",
+  fg = "#e3e1d9",            -- primary text
+  fg_dark = "#c3c2b7",       -- secondary text
+  fg_gutter = "#4f4e48",     -- line numbers
+  fg_sidebar = "#9a988e",
+  cursor = "#e3e1d9",
+  selection = "#313740",
+  comment = "#73716a",
+  border = "#313130",
+  -- Blue interactive accent (the app's new signature). clay kept as a named
+  -- key for compatibility, but it is no longer the UI accent.
+  accent = "#4aa3ef",
+  clay = "#d97757",
+  -- Syntax — more vivid, echoing the app's hues. NOTE: the token-to-hue
+  -- mapping is this theme's existing scheme (shared groups.lua), just recolored
+  -- — e.g. functions stay on the 'purple' key, types/links on 'cyan'.
+  red = "#e0685a",
+  orange = "#e8924a",
+  yellow = "#d0a85a",
+  green = "#86c05c",
+  mint = "#5fc0a8",
+  cyan = "#5caef0",          -- types/links (drives @type, links; the app's blue)
+  blue = "#4a9ae8",
+  purple = "#a98df2",
+  pink = "#df8a6c",
+  lavender = "#9090c8",
+  manilla = "#ecdcbb",
+  error = "#e35d54",
+  warning = "#d0a85a",
+  info = "#5caef0",
+  hint = "#5fc0a8",
+  git_add = "#86c05c",
+  git_change = "#d0a85a",
+  git_delete = "#e35d54",
+})
+
+-- Get palette (dark only)
+-- opts.variant == "claude-code" returns the Claude Code app variant.
+-- opts.vivid = true gives slightly more saturated syntax (default variant only).
 function M.get_palette(style, opts)
   opts = opts or {}
+  if opts.variant == "claude-code" then
+    return claude_code
+  end
   local syntax = opts.vivid and vivid or muted
   return vim.tbl_extend("force", base, syntax)
 end

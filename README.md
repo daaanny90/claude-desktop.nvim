@@ -6,6 +6,17 @@ Colors were extracted directly from the Claude Desktop app's CSS — the same wa
 
 Includes matching **tmux** and **iTerm2** color presets for a fully consistent terminal experience.
 
+## Variants
+
+Two dark variants, each with matching tmux + iTerm2 presets:
+
+- **`claude-desktop`** *(default)* — warm, earthy palette matching the Claude Desktop app.
+- **`claude-code`** — neutral-dark palette with a blue accent, matching the newer **Claude Code** macOS app (cooler, higher-contrast chrome; brighter syntax).
+
+```lua
+vim.cmd.colorscheme("claude-desktop") -- or "claude-code"
+```
+
 ## Screenshots
 
 **Neovim with claude-desktop theme:**
@@ -126,7 +137,7 @@ Import `extras/claude-desktop.itermcolors` in iTerm2:
 
 1. Open **iTerm2** → Settings → Profiles → Colors
 2. Click **Color Presets...** → **Import...**
-3. Select `extras/claude-desktop.itermcolors`
+3. Select `extras/claude-desktop.itermcolors` (or `extras/claude-code.itermcolors` for the Claude Code variant)
 4. Select it from the **Color Presets...** dropdown
 
 ### tmux Theme
@@ -135,6 +146,8 @@ Source `extras/claude-desktop.tmux` in your tmux config:
 
 ```tmux
 source-file /path/to/claude-desktop.nvim/extras/claude-desktop.tmux
+# or, for the Claude Code variant:
+# source-file /path/to/claude-desktop.nvim/extras/claude-code.tmux
 ```
 
 The tmux theme includes a minimal status-right with date and time. Customize it to add your own system info scripts:
